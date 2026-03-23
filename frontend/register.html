@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventora - Create an account</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="split-container">
+        <div class="left-panel">
+            <div class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Eventora</span>
+            </div>
+
+            <div class="auth-box">
+                <h1>Create an account</h1>
+                <p class="subtitle">Join Eventora to manage your college activities.</p>
+
+                <form id="register-form">
+                    <div class="form-row gap">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first_name" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last_name" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="email" name="email" placeholder="you@college.edu" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Must be at least
+                        8 characters.</p>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="role">Select Role</label>
+                        <select id="role" name="role" required
+                            style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm); font-family: inherit; margin-top: 0.5rem;">
+                            <option value="STUDENT">Student</option>
+                            <option value="FACULTY">Faculty</option>
+                            <option value="ADMIN">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Account &rarr;</button>
+                </form>
+
+                <p class="auth-links">
+                    Already have an account? <a href="index.html">Sign in</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="right-panel login-bg">
+            <div class="overlay">
+                <div class="overlay-content">
+                    <h2>Manage Your Campus Life</h2>
+                    <p>Streamline events, resources, and academic activities in one central hub designed for modern
+                        education.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

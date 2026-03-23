@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventora - Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Eventora</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-dashboard" data-target="section-dashboard">
+                        <span class="nav-icon">📊</span> Dashboard
+                    </a></li>
+                <li><a href="#" id="nav-events" data-target="section-events">
+                        <span class="nav-icon">📅</span> Upcoming Events
+                    </a></li>
+                <li><a href="#" id="nav-history" data-target="section-history">
+                        <span class="nav-icon">📄</span> My History
+                    </a></li>
+                <li><a href="#" id="nav-profile" data-target="section-profile">
+                        <span class="nav-icon">👤</span> My Profile
+                    </a></li>
+            </ul>
+
+            <div class="sign-out">
+                <a href="#" id="logout-btn">
+                    <span class="nav-icon">↪️</span> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="topbar-right">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile-sm">
+                        <div class="user-info-sm">
+                            <div class="user-name" id="top-user-name">Alex Johnson</div>
+                            <div class="user-role">Student</div>
+                        </div>
+                        <div class="avatar">
+                            <span id="top-user-initial">A</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-body">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="content-section active">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>Hello, <span id="welcome-name">Alex</span>! 👋</h1>
+                            <p>Here's what's happening around campus.</p>
+                        </div>
+                        <div class="points-badge">
+                            🏆 Points: 1,250
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Left Column: Events -->
+                        <div class="upcoming-events">
+                            <h2 class="section-title">Upcoming Events</h2>
+
+                            <div id="events-container">
+                                <p style="color: var(--text-secondary);">Loading upcoming events...</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Widgets -->
+                        <div class="dashboard-widgets">
+                            <div class="widget-card profile-widget">
+                                <div class="avatar" style="width: 80px; height: 80px; font-size: 2rem;">
+                                    <span id="widget-user-initial">A</span>
+                                </div>
+                                <h3 id="widget-user-name">Alex Johnson</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.875rem;" id="widget-user-dept">
+                                    Computer
+                                    Science, Year 3</p>
+
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <h4 id="student-attendance-stat" style="color: var(--primary-color);">0%</h4>
+                                        <p>Attendance</p>
+                                    </div>
+                                    <div class="stat-item">
+                                        <h4 id="student-events-stat" style="color: var(--success);">0</h4>
+                                        <p>Events Attended</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="widget-card">
+                                <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">Recent Attendance</h3>
+                                <ul class="attendance-list" id="student-recent-attendance">
+                                    <p style="color: var(--text-secondary);">Loading recent attendance...</p>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Dashboard Section -->
+
+                <!-- Events Section -->
+                <div id="section-events" class="content-section" style="display: none;">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>All Events</h1>
+                            <p>Browse and register for upcoming events.</p>
+                        </div>
+                    </div>
+                    <div id="all-events-container"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <p style="color: var(--text-secondary);">Loading events...</p>
+                    </div>
+                </div>
+
+                <!-- History Section -->
+                <div id="section-history" class="content-section" style="display: none;">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>My History</h1>
+                            <p>Your event registrations and attendance.</p>
+                        </div>
+                    </div>
+                    <div class="widget-card">
+                        <ul class="attendance-list" id="history-container">
+                            <p style="color: var(--text-secondary);">Loading history...</p>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="section-profile" class="content-section" style="display: none;">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>My Profile</h1>
+                            <p>View and manage your account details.</p>
+                        </div>
+                    </div>
+                    <div class="widget-card" style="max-width: 500px;">
+                        <form id="profile-form">
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">First
+                                    Name</label>
+                                <input type="text" id="profile-first"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    readonly>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Last
+                                    Name</label>
+                                <input type="text" id="profile-last"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    readonly>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email /
+                                    Username</label>
+                                <input type="email" id="profile-email"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    readonly>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Role</label>
+                                <input type="text" id="profile-role"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm); background-color: #f5f5f5;"
+                                    readonly>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventora - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Eventora</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-dashboard" data-target="section-dashboard">
+                        <span class="nav-icon">📊</span> Overview
+                    </a></li>
+                <li><a href="#" id="nav-users" data-target="section-users">
+                        <span class="nav-icon">👥</span> User Management
+                    </a></li>
+                <li><a href="#" id="nav-approvals" data-target="section-approvals">
+                        <span class="nav-icon">📅</span> Event Approvals
+                    </a></li>
+                <li><a href="#" id="nav-venues" data-target="section-venues">
+                        <span class="nav-icon">🏢</span> Venues & Resources
+                    </a></li>
+                <li><a href="#" id="nav-budget" data-target="section-budget">
+                        <span class="nav-icon">💰</span> Budget & Reports
+                    </a></li>
+                <li><a href="#" id="nav-profile" data-target="section-profile">
+                        <span class="nav-icon">👤</span> My Profile
+                    </a></li>
+            </ul>
+
+            <div class="sign-out">
+                <a href="#" id="logout-btn">
+                    <span class="nav-icon">↪️</span> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search system...">
+                </div>
+
+                <div class="topbar-right">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile-sm">
+                        <div class="user-info-sm">
+                            <div class="user-name" id="top-user-name">Admin User</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                        <div class="avatar">
+                            <span id="top-user-initial">A</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-body">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="content-section active">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>Admin Overview</h1>
+                        </div>
+                        <div>
+                            <button id="add-venue-btn-1" class="btn btn-primary" style="margin-right: 0.5rem;">+ Add
+                                Venue</button>
+                            <button class="btn" style="background: white; border: 1px solid var(--border-color);">Export
+                                Report</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div
+                        style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div class="widget-card" style="margin-bottom: 0;">
+                            <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total
+                                Active Users</h4>
+                            <div id="admin-stat-users"
+                                style="font-size: 2rem; font-weight: 700; color: var(--text-primary);">0</div>
+                            <div style="font-size: 0.75rem; color: var(--success); margin-top: 0.25rem;">Total
+                                registered
+                            </div>
+                        </div>
+                        <div class="widget-card" style="margin-bottom: 0;">
+                            <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                Pending
+                                Events</h4>
+                            <div id="admin-stat-pending"
+                                style="font-size: 2rem; font-weight: 700; color: var(--warning);">0</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Requires
+                                approval</div>
+                        </div>
+                        <div class="widget-card" style="margin-bottom: 0;">
+                            <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total
+                                Venues</h4>
+                            <div id="admin-stat-venues"
+                                style="font-size: 2rem; font-weight: 700; color: var(--text-primary);">0</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                Registered venues</div>
+                        </div>
+                        <div class="widget-card" style="margin-bottom: 0;">
+                            <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total
+                                Budget Utilized</h4>
+                            <div id="admin-stat-budget"
+                                style="font-size: 2rem; font-weight: 700; color: var(--danger);">$0</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Across
+                                all events</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="dashboard-grid" style="grid-template-columns: 2fr 1fr; margin-bottom: 2rem;">
+                        <!-- Event Trends (Bar Chart) -->
+                        <div class="widget-card">
+                            <h3 class="section-title">Event Trends</h3>
+                            <div
+                                style="height: 250px; display: flex; align-items: flex-end; justify-content: space-around; padding-top: 2rem; position: relative;">
+                                <!-- Y-axis lines -->
+                                <div
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; justify-content: space-between; z-index: 0;">
+                                    <div
+                                        style="border-top: 1px dashed var(--border-color); width: 100%; position: relative;">
+                                        <span
+                                            style="position: absolute; left: 0; top: -10px; font-size: 0.75rem; color: var(--text-secondary); background: white; padding-right: 5px;">100</span>
+                                    </div>
+                                    <div
+                                        style="border-top: 1px dashed var(--border-color); width: 100%; position: relative;">
+                                        <span
+                                            style="position: absolute; left: 0; top: -10px; font-size: 0.75rem; color: var(--text-secondary); background: white; padding-right: 5px;">75</span>
+                                    </div>
+                                    <div
+                                        style="border-top: 1px dashed var(--border-color); width: 100%; position: relative;">
+                                        <span
+                                            style="position: absolute; left: 0; top: -10px; font-size: 0.75rem; color: var(--text-secondary); background: white; padding-right: 5px;">50</span>
+                                    </div>
+                                    <div
+                                        style="border-top: 1px dashed var(--border-color); width: 100%; position: relative;">
+                                        <span
+                                            style="position: absolute; left: 0; top: -10px; font-size: 0.75rem; color: var(--text-secondary); background: white; padding-right: 5px;">25</span>
+                                    </div>
+                                    <div
+                                        style="border-top: 1px dashed var(--border-color); width: 100%; position: relative;">
+                                        <span
+                                            style="position: absolute; left: 0; top: -10px; font-size: 0.75rem; color: var(--text-secondary); background: white; padding-right: 5px;">0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bars -->
+                                <div
+                                    style="width: 40px; height: 65%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Jan</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 58%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Feb</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 80%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Mar</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 82%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Apr</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 55%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">May</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 54%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Jun</span>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 40%; background-color: #3b82f6; border-radius: 4px 4px 0 0; z-index: 1; position: relative;">
+                                    <span
+                                        style="position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-secondary);">Jul</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resource Usage (Donut Chart) -->
+                        <div class="widget-card">
+                            <h3 class="section-title">Resource Usage</h3>
+                            <div
+                                style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 250px;">
+                                <!-- Simple pure CSS Donut -->
+                                <div style="width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(
+                                    #3b82f6 0% 35%, 
+                                    #ef4444 35% 55%, 
+                                    #f59e0b 55% 85%, 
+                                    #10b981 85% 100%
+                                ); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                                    <div
+                                        style="width: 90px; height: 90px; background-color: white; border-radius: 50%;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="width: 100%; display: grid; grid-template-columns: 1fr; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="display: flex; align-items: center; gap: 0.5rem;"><span
+                                                style="width: 8px; height: 8px; border-radius: 50%; background-color: #3b82f6;"></span>Auditorium</span><span
+                                            style="font-weight: 500; color: var(--text-primary);">400h</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="display: flex; align-items: center; gap: 0.5rem;"><span
+                                                style="width: 8px; height: 8px; border-radius: 50%; background-color: #10b981;"></span>Lab
+                                            1</span><span
+                                            style="font-weight: 500; color: var(--text-primary);">300h</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="display: flex; align-items: center; gap: 0.5rem;"><span
+                                                style="width: 8px; height: 8px; border-radius: 50%; background-color: #f59e0b;"></span>Conf
+                                            Room</span><span
+                                            style="font-weight: 500; color: var(--text-primary);">300h</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="display: flex; align-items: center; gap: 0.5rem;"><span
+                                                style="width: 8px; height: 8px; border-radius: 50%; background-color: #ef4444;"></span>Sports
+                                            Hall</span><span
+                                            style="font-weight: 500; color: var(--text-primary);">200h</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Event Approvals -->
+                        <div class="widget-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3 class="section-title" style="margin-bottom: 0;">Pending Event Approvals</h3>
+                                <a href="#" style="font-size: 0.875rem; font-weight: 500;">View All</a>
+                            </div>
+
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>EVENT TITLE</th>
+                                        <th>ORGANIZER</th>
+                                        <th>DATE & VENUE</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overview-pending-events-list">
+                                    <tr>
+                                        <td colspan="4" style="text-align:center; color: var(--text-secondary);">Loading
+                                            pending events...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div class="widget-card" style="margin-bottom: 0;">
+                                <h3 class="section-title">System Health</h3>
+                                <ul class="attendance-list">
+                                    <li class="attendance-item">
+                                        <div class="att-info">
+                                            <h4>Database Connection</h4>
+                                            <p>Stable - 14ms latency</p>
+                                        </div>
+                                        <div class="status-icon status-check">✓</div>
+                                    </li>
+                                    <li class="attendance-item">
+                                        <div class="att-info">
+                                            <h4>API Status</h4>
+                                            <p>All endpoints operational</p>
+                                        </div>
+                                        <div class="status-icon status-check">✓</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Dashboard Section -->
+
+            <!-- User Management Section -->
+            <div id="section-users" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>User Management</h1>
+                        <p>Manage faculty and student accounts.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="users-container">
+                        <p style="color: var(--text-secondary);">Loading users...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Approvals Section -->
+            <div id="section-approvals" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Event Approvals</h1>
+                        <p>Review and approve pending event requests.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="approvals-container">
+                        <p style="color: var(--text-secondary);">Loading pending events...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venues Section -->
+            <div id="section-venues" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Venues & Resources</h1>
+                        <p>Manage college venues and resource bookings.</p>
+                    </div>
+                    <button id="add-venue-btn-2" class="btn btn-primary">+ Add Venue</button>
+                </div>
+                <div class="widget-card">
+                    <h3 class="section-title">All Venues</h3>
+                    <div id="venues-container">
+                        <p style="color: var(--text-secondary);">Loading venues...</p>
+                    </div>
+                </div>
+
+                <div class="widget-card" style="margin-top: 1.5rem;">
+                    <div class="welcome-header" style="margin-bottom: 1rem; border: none; padding: 0;">
+                        <h3 class="section-title" style="margin-bottom: 0;">Resource Bookings</h3>
+                    </div>
+                    <div id="resource-bookings-container">
+                        <p style="color: var(--text-secondary);">Loading resource bookings...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Section -->
+            <div id="section-budget" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Budget & Reports</h1>
+                        <p>View financial summaries and generate reports.</p>
+                    </div>
+                    <button class="btn" style="background: white; border: 1px solid var(--border-color);">Export
+                        Report</button>
+                </div>
+                <div class="widget-card">
+                    <div id="budget-container">
+                        <p style="color: var(--text-secondary);">Loading budget data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="section-profile" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>My Profile</h1>
+                        <p>View and manage your account details.</p>
+                    </div>
+                </div>
+                <div class="widget-card" style="max-width: 500px;">
+                    <form id="profile-form">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">First Name</label>
+                            <input type="text" id="profile-first"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Last Name</label>
+                            <input type="text" id="profile-last"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email /
+                                Username</label>
+                            <input type="email" id="profile-email"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Role</label>
+                            <input type="text" id="profile-role"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm); background-color: #f5f5f5;"
+                                readonly>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+    </div>
+    </main>
+    </div>
+
+    <!-- Venue Modal -->
+    <div id="add-venue-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <h2 id="venue-modal-title">Add New Venue</h2>
+                <button id="close-venue-modal"
+                    style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <form id="add-venue-form">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Venue Name</label>
+                    <input type="text" id="venue-name" placeholder="e.g. Auditorium A"
+                        style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                        required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Capacity</label>
+                    <input type="number" id="venue-capacity" placeholder="e.g. 500"
+                        style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                        required>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Location / Details</label>
+                    <input type="text" id="venue-location" placeholder="e.g. Ground Floor, West Wing"
+                        style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button type="button" class="btn"
+                        onclick="document.getElementById('add-venue-modal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Venue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

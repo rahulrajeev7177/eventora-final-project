@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventora - Faculty Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Eventora</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-dashboard" data-target="section-dashboard">
+                        <span class="nav-icon">📊</span> Dashboard
+                    </a></li>
+                <li><a href="#" id="nav-my-events" data-target="section-my-events">
+                        <span class="nav-icon">📅</span> My Events
+                    </a></li>
+                <li><a href="#" id="nav-new-event" data-target="section-new-event">
+                        <span class="nav-icon">📝</span> New Event Request
+                    </a></li>
+                <li><a href="#" id="nav-resource" data-target="section-resource">
+                        <span class="nav-icon">🏢</span> Resource Booking
+                    </a></li>
+                <li><a href="#" id="nav-new-resource" data-target="section-new-resource">
+                        <span class="nav-icon">🪑</span> New Resource Request
+                    </a></li>
+                <li><a href="#" id="nav-volunteers" data-target="section-volunteers">
+                        <span class="nav-icon">👥</span> Volunteers
+                    </a></li>
+                <li><a href="#" id="nav-faculty-budget" data-target="section-faculty-budget">
+                        <span class="nav-icon">💰</span> Budget
+                    </a></li>
+                <li><a href="#" id="nav-profile" data-target="section-profile">
+                        <span class="nav-icon">👤</span> My Profile
+                    </a></li>
+            </ul>
+
+            <div class="sign-out">
+                <a href="#" id="logout-btn">
+                    <span class="nav-icon">↪️</span> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="topbar-right">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile-sm">
+                        <div class="user-info-sm">
+                            <div class="user-name" id="top-user-name">Prof. James Miller</div>
+                            <div class="user-role">Faculty</div>
+                        </div>
+                        <div class="avatar">
+                            <span id="top-user-initial">J</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-body">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="content-section active">
+                    <div class="welcome-header">
+                        <div class="welcome-text">
+                            <h1>Faculty Dashboard</h1>
+                        </div>
+                        <button class="btn btn-primary" id="btn-new-event-top" data-target="section-new-event"
+                            onclick="document.getElementById('nav-new-event').click()">+ New Event Request</button>
+                    </div>
+
+                    <!-- Top Row -->
+                    <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                        <!-- Stats card 1 -->
+                        <div class="widget-card stats-card" style="text-align: center; padding: 2rem;">
+                            <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">Total Active Events</h3>
+                            <div id="overview-active-events"
+                                style="font-size: 3rem; font-weight: 700; color: var(--primary-color);">0</div>
+                        </div>
+
+                        <!-- Stats card 2 -->
+                        <div class="widget-card stats-card" style="text-align: center; padding: 2rem;">
+                            <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">Total Volunteer Requests</h3>
+                            <div id="overview-volunteer-reqs"
+                                style="font-size: 3rem; font-weight: 700; color: var(--primary-color);">0</div>
+                        </div>
+                        <!-- Stats card 3 -->
+                        <div class="widget-card stats-card" style="text-align: center; padding: 2rem;">
+                            <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">Total Budget Utilized</h3>
+                            <div id="overview-total-budget"
+                                style="font-size: 3rem; font-weight: 700; color: var(--primary-color);">$0</div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Row: Events -->
+                    <div class="dashboard-grid" style="margin-bottom: 2rem; grid-template-columns: 1fr;">
+                        <div class="widget-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3 class="section-title" style="margin-bottom: 0;">My Recent Events</h3>
+                                <a href="#" style="font-size: 0.875rem; font-weight: 500;"
+                                    onclick="document.getElementById('nav-my-events').click()">View All</a>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>EVENT TITLE</th>
+                                        <th>DATE</th>
+                                        <th>TYPE</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overview-recent-events-list">
+                                    <tr>
+                                        <td colspan="4" style="text-align:center; color: var(--text-secondary);">Loading
+                                            events...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="dashboard-grid">
+                        <!-- Volunteer Requests -->
+                        <div class="widget-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3 class="section-title" style="margin-bottom: 0;">Volunteer Requests</h3>
+                                <a href="#" style="font-size: 0.875rem; font-weight: 500;">Manage All</a>
+                            </div>
+
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>STUDENT</th>
+                                        <th>ROLE</th>
+                                        <th>HOURS</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                <tbody id="overview-volunteers-list">
+                                    <!-- JS will populate -->
+                                    <tr>
+                                        <td colspan="4" style="text-align:center; color: var(--text-secondary);">Loading
+                                            volunteers...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Budget Overview -->
+                        <div class="widget-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3 class="section-title" style="margin-bottom: 0;">Budget Overview</h3>
+                                <span style="color: var(--text-secondary);">$</span>
+                            </div>
+
+                            <div id="overview-budget-list">
+                                <p style="color: var(--text-secondary);">Loading budget...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Dashboard Section -->
+
+            <!-- My Events Section -->
+            <div id="section-my-events" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>My Events</h1>
+                        <p>Manage your drafted and approved events.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="faculty-events-container">
+                        <p style="color: var(--text-secondary);">Loading your events...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Event Request Section -->
+            <div id="section-new-event" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>New Event Request</h1>
+                        <p>Fill out the details below to request a new event.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <form id="full-event-form">
+                        <div class="form-row gap">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Event Title</label>
+                                <input type="text" placeholder="Enter event title"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Event Type</label>
+                                <select
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                                    <option value="">Select Type</option>
+                                    <option>Workshop</option>
+                                    <option>Seminar</option>
+                                    <option>Guest Lecture</option>
+                                    <option>Cultural Fest</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row gap" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Date</label>
+                                <input type="date"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Time</label>
+                                <input type="time"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Description</label>
+                            <textarea placeholder="Provide detailed event description..." rows="5"
+                                style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 0.75rem; font-family: inherit; resize: vertical;"
+                                required></textarea>
+                        </div>
+                        <div class="form-row gap" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Preferred
+                                    Venue</label>
+                                <select
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                                    <option value="">Select Venue</option>
+                                    <option>Main Auditorium</option>
+                                    <option>Lab 1</option>
+                                    <option>Conference Room B</option>
+                                    <option>Sports Hall</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Expected
+                                    Audience</label>
+                                <input type="number" placeholder="Number of attendees"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="button" class="btn" style="background: #f4f7f6;"
+                                onclick="document.getElementById('full-event-form').reset()">Clear</button>
+                            <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Resource Booking Section -->
+            <div id="section-resource" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Resource Booking</h1>
+                        <p>Request venues and equipment for your events.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="faculty-resource-container">
+                        <p style="color: var(--text-secondary);">Loading available resources...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Resource Request Section -->
+            <div id="section-new-resource" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>New Resource Request</h1>
+                        <p>Fill out the details below to request a new venue or equipment.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <form id="resource-form"
+                        onsubmit="event.preventDefault(); alert('Resource requested successfully!'); document.getElementById('nav-resource').click();">
+                        <div class="form-row gap">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Resource
+                                    Type</label>
+                                <select
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                                    <option value="">Select Resource Type</option>
+                                    <option>Venue (Auditorium, Lab, etc.)</option>
+                                    <option>Equipment (Projector, Mic, etc.)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Specific
+                                    Resource</label>
+                                <input type="text" placeholder="e.g. Main Auditorium"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-row gap" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Date Needed</label>
+                                <input type="date"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Time Needed</label>
+                                <input type="time"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Associated
+                                Event</label>
+                            <input type="text" placeholder="Which event is this for?"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="button" class="btn" style="background: #f4f7f6;"
+                                onclick="document.getElementById('resource-form').reset()">Clear</button>
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Volunteers Section -->
+            <div id="section-volunteers" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Volunteers</h1>
+                        <p>Manage student volunteers for your upcoming events.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.openAddVolunteerModal()">+ Add Volunteer</button>
+                </div>
+                <div class="widget-card">
+                    <div id="faculty-volunteers-container">
+                        <p style="color: var(--text-secondary);">Loading volunteer requests...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculty Budget Section -->
+            <div id="section-faculty-budget" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Budget Overview</h1>
+                        <p>Track your allocated event budget.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="faculty-budget-container">
+                        <p style="color: var(--text-secondary);">Loading budget details...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="section-profile" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>My Profile</h1>
+                        <p>View and manage your account details.</p>
+                    </div>
+                </div>
+                <div class="widget-card" style="max-width: 500px;">
+                    <form id="profile-form">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">First Name</label>
+                            <input type="text" id="profile-first"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Last Name</label>
+                            <input type="text" id="profile-last"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email /
+                                Username</label>
+                            <input type="email" id="profile-email"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                readonly>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Role</label>
+                            <input type="text" id="profile-role"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm); background-color: #f5f5f5;"
+                                readonly>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Event Modal -->
+            <div id="edit-event-modal" class="modal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+                <div class="modal-content widget-card"
+                    style="width: 100%; max-width: 600px; padding: 2rem; position: relative;">
+                    <span id="close-edit-modal"
+                        style="position: absolute; right: 1.5rem; top: 1.5rem; font-size: 1.5rem; cursor: pointer;">&times;</span>
+                    <h2 style="margin-bottom: 1.5rem;">Edit Event</h2>
+                    <form id="edit-event-form">
+                        <input type="hidden" id="edit-event-id">
+                        <div class="form-row gap">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Event Title</label>
+                                <input type="text" id="edit-event-title"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Event Type</label>
+                                <select id="edit-event-type"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                                    <option>Workshop</option>
+                                    <option>Seminar</option>
+                                    <option>Guest Lecture</option>
+                                    <option>Cultural Fest</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row gap" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Date</label>
+                                <input type="date" id="edit-event-date"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Time</label>
+                                <input type="time" id="edit-event-time"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Description</label>
+                            <textarea id="edit-event-desc" rows="5"
+                                style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 0.75rem; font-family: inherit; resize: vertical;"
+                                required></textarea>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Resource Modal -->
+            <div id="edit-resource-modal" class="modal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+                <div class="modal-content widget-card"
+                    style="width: 100%; max-width: 600px; padding: 2rem; position: relative;">
+                    <span id="close-resource-modal"
+                        style="position: absolute; right: 1.5rem; top: 1.5rem; font-size: 1.5rem; cursor: pointer;">&times;</span>
+                    <h2 style="margin-bottom: 1.5rem;">Edit Resource Request</h2>
+                    <form id="edit-resource-form">
+                        <input type="hidden" id="edit-resource-id">
+                        <div class="form-row gap">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Resource
+                                    Type</label>
+                                <select id="edit-resource-type"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                                    <option>Venue (Auditorium, Lab, etc.)</option>
+                                    <option>Equipment (Projector, Mic, etc.)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Specific
+                                    Resource</label>
+                                <input type="text" id="edit-specific-resource"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-row gap" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Date Needed</label>
+                                <input type="date" id="edit-resource-date"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Time Needed</label>
+                                <input type="time" id="edit-resource-time"
+                                    style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Associated
+                                Event</label>
+                            <input type="text" id="edit-associated-event"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit/Add Volunteer Modal -->
+            <div id="volunteer-modal" class="modal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+                <div class="modal-content widget-card"
+                    style="width: 100%; max-width: 500px; padding: 2rem; position: relative;">
+                    <span id="close-volunteer-modal"
+                        style="position: absolute; right: 1.5rem; top: 1.5rem; font-size: 1.5rem; cursor: pointer;">&times;</span>
+                    <h2 id="volunteer-modal-title" style="margin-bottom: 1.5rem;">Manage Volunteer</h2>
+                    <form id="volunteer-form">
+                        <input type="hidden" id="volunteer-id">
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Student Name</label>
+                            <input type="text" id="volunteer-student-name" placeholder="Enter student name"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Semester</label>
+                            <input type="text" id="volunteer-semester" placeholder="e.g. S4, S6"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Select Event</label>
+                            <select id="volunteer-event"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                                <option value="">Select an event...</option>
+                                <!-- JS will populate -->
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Role / Task</label>
+                            <input type="text" id="volunteer-role" placeholder="e.g. Usher, Registration, Coordinator"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Hours Assigned</label>
+                            <input type="number" id="volunteer-hours" placeholder="e.g. 4" min="1"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;" id="volunteer-status-group">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Status</label>
+                            <select id="volunteer-status"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                                <option value="PENDING">Pending</option>
+                                <option value="APPROVED">Approved</option>
+                                <option value="REJECTED">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Volunteer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Budget Modal -->
+            <div id="edit-budget-modal" class="modal"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+                <div class="modal-content widget-card"
+                    style="width: 100%; max-width: 500px; padding: 2rem; position: relative;">
+                    <span id="close-budget-modal"
+                        style="position: absolute; right: 1.5rem; top: 1.5rem; font-size: 1.5rem; cursor: pointer;">&times;</span>
+                    <h2 style="margin-bottom: 1.5rem;">Manage Event Budget</h2>
+                    <form id="budget-form">
+                        <input type="hidden" id="budget-event-id">
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Event Name</label>
+                            <input type="text" id="budget-event-name"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm); background-color: #f5f5f5;"
+                                readonly>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Total Allocated Budget
+                                ($)</label>
+                            <input type="number" id="budget-allocated" step="0.01" min="0"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Amount Spent
+                                ($)</label>
+                            <input type="number" id="budget-utilized" step="0.01" min="0"
+                                style="width: 100%; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius-sm);"
+                                required>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Budget</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
