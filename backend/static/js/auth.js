@@ -58,7 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const roleEl = document.getElementById('role');
                 const selectedRole = roleEl ? roleEl.value : 'STUDENT';
 
+                const username = email.split('@')[0];
+
                 const data = {
+                    username,
                     email,
                     password,
                     first_name: firstName,

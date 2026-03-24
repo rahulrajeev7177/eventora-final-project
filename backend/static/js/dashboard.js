@@ -87,6 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     loadUsersAdmin();
                 } else if (targetId === 'section-approvals') {
                     loadApprovalsAdmin();
+                } else if (targetId === 'section-approved') {
+                    loadApprovedEventsAdmin();
                 } else if (targetId === 'section-venues') {
                     loadVenuesAdmin();
                     loadAdminResourceBookings();
@@ -300,6 +302,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!eventsContainer && !attendanceStat && !eventsStat && !recentAttendanceList) return;
 
         try {
+            let registeredIds = [];
+            try {
+                const history = await api.getHistory();
+                const myHistory = history.filter(h => (h.student && h.student.id === api.user.id) || h.student === api.user.id);
+                registeredIds = myHistory.map(h => h.event_details ? h.event_details.id : h.event);
+            } catch (e) { console.error("Could not fetch history for button state", e); }
+
             // Load upcoming events
             if (eventsContainer) {
                 const events = await api.getEvents();
@@ -309,6 +318,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     eventsContainer.innerHTML = upcomingEvents.map(ev => {
                         const evtDate = ev.date ? new Date(ev.date).toLocaleDateString() : 'N/A';
                         const imgUrl = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60';
+                        const isRegistered = registeredIds.includes(ev.id);
+                        const actionButton = isRegistered 
+                            ? `<button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap; cursor: default; opacity: 0.7;" disabled>Registered</button>`
+                            : `<button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap;" onclick="document.getElementById('nav-events').click()">Register Now</button>`;
+                            
                         return `
                         <div class="event-card">
                             <div class="event-image" style="background-image: url('${imgUrl}');">
@@ -323,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p class="event-desc">${ev.description ? ev.description.substring(0, 80) + '...' : ''}</p>
                                 <div class="event-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
                                     <span class="spots-left" style="font-size: 0.85rem; color: var(--text-secondary);">${ev.spots_available || 0} spots left</span>
-                                    <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap;" onclick="document.getElementById('nav-events').click()">Register Now</button>
+                                    ${actionButton}
                                 </div>
                             </div>
                         </div>
@@ -336,23 +350,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Load history/attendance for stats
             if (attendanceStat || eventsStat || recentAttendanceList) {
-                const history = await api.getHistory();
+                const historyRaw = await api.getHistory();
+                const myHistory = historyRaw.filter(h => (h.student && h.student.id === api.user.id) || h.student === api.user.id);
+                
+                let myAttendance = [];
+                try {
+                    const allAtt = await api.getAttendance();
+                    myAttendance = allAtt.filter(a => (a.student && a.student.id === api.user.id) || a.student === api.user.id);
+                } catch(e) {}
 
                 if (eventsStat) {
-                    eventsStat.textContent = history.length;
+                    eventsStat.textContent = myHistory.length;
                 }
 
                 if (attendanceStat) {
-                    const attendedCount = history.filter(h => h.status === 'ATTENDED' || h.attended).length;
-                    const pct = history.length > 0 ? Math.round((attendedCount / history.length) * 100) : 0;
+                    const attendedCount = myAttendance.filter(a => a.is_present).length;
+                    const pct = myHistory.length > 0 ? Math.round((attendedCount / myHistory.length) * 100) : 0;
                     attendanceStat.textContent = `${pct}%`;
                 }
 
                 if (recentAttendanceList) {
-                    const recent = history.slice(0, 3);
+                    const recent = myHistory.slice(0, 3);
                     if (recent.length > 0) {
                         recentAttendanceList.innerHTML = recent.map(h => {
-                            const isAttended = h.status === 'ATTENDED' || h.attended;
+                            const evId = h.event_details ? h.event_details.id : h.event;
+                            const isAttended = myAttendance.some(a => {
+                                const aEvId = a.event?.id || a.event;
+                                return aEvId === evId && a.is_present;
+                            });
                             const evName = h.event_details?.title || 'Unknown Event';
                             const evDate = h.event_details?.date ? new Date(h.event_details.date).toLocaleDateString() : 'N/A';
                             const iconClass = isAttended ? 'status-check' : 'status-cross';
@@ -386,11 +411,23 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const events = await api.getEvents();
             const activeEvents = events.filter(ev => ['APPROVED', 'PENDING'].includes(ev.status));
+            
+            let registeredIds = [];
+            try {
+                const history = await api.getHistory();
+                const myHistory = history.filter(h => (h.student && h.student.id === api.user.id) || h.student === api.user.id);
+                registeredIds = myHistory.map(h => h.event_details ? h.event_details.id : h.event);
+            } catch (e) {}
 
             if (activeEvents.length > 0) {
                 container.innerHTML = activeEvents.map(ev => {
                     const evtDate = ev.date ? new Date(ev.date).toLocaleDateString() : 'N/A';
                     const imgUrl = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60';
+                    const isRegistered = registeredIds.includes(ev.id);
+                    const actionButton = isRegistered 
+                        ? `<button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap; cursor: default; background-color: #e0e0e0; color: #666; border: none;" disabled>Registered</button>`
+                        : `<button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap;" onclick="registerEvent(${ev.id})">Register Now</button>`;
+
                     return `
                     <div class="event-card">
                         <div class="event-image" style="background-image: url('${imgUrl}');">
@@ -405,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="event-desc">${ev.description || ''}</p>
                             <div class="event-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
                                 <span class="spots-left" style="font-size: 0.85rem; color: var(--text-secondary);">${ev.spots_available || 0} spots left</span>
-                                <button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; white-space: nowrap;" onclick="registerEvent(${ev.id})">Register Now</button>
+                                ${actionButton}
                             </div>
                         </div>
                     </div>
@@ -425,15 +462,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         container.innerHTML = '<p style="color: var(--text-secondary);">Loading history...</p>';
         try {
-            const history = await api.getHistory();
-            if (history.length > 0) {
-                container.innerHTML = history.map(h => {
+            const historyRaw = await api.getHistory();
+            const myHistory = historyRaw.filter(h => (h.student && h.student.id === api.user.id) || h.student === api.user.id);
+            
+            let myAttendance = [];
+            try {
+                const allAtt = await api.getAttendance();
+                myAttendance = allAtt.filter(a => (a.student && a.student.id === api.user.id) || a.student === api.user.id);
+            } catch(e) {}
+
+            if (myHistory.length > 0) {
+                container.innerHTML = myHistory.map(h => {
                     const ev = h.event_details || h.event;
+                    const evId = h.event_details ? h.event_details.id : h.event;
                     const evTitle = ev.title || 'Unknown Event';
                     const evDate = ev.date ? new Date(ev.date).toLocaleDateString() : 'N/A';
-                    const isAttended = h.status === 'ATTENDED' || h.attended;
+                    
+                    const isAttended = myAttendance.some(a => {
+                        const aEvId = a.event?.id || a.event;
+                        return aEvId === evId && a.is_present;
+                    });
+                    
                     const iconClass = isAttended ? 'status-check' : 'status-cross';
                     const iconChar = isAttended ? '✓' : '✗';
+                    const displayStatus = isAttended ? 'ATTENDED' : 'REGISTERED';
 
                     return `
                         <li class="attendance-item">
@@ -442,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p>${evDate}</p>
                             </div>
                             <div style="display: flex; align-items: center; gap: 1rem;">
-                                <span class="badge ${isAttended ? 'badge-success' : 'badge-warning'}">${h.status || 'REGISTERED'}</span>
+                                <span class="badge ${isAttended ? 'badge-success' : 'badge-warning'}">${displayStatus}</span>
                                 <div class="status-icon ${iconClass}">${iconChar}</div>
                             </div>
                         </li>
@@ -494,6 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                         <span class="badge ${statusClass}" style="align-self: flex-start;">Status: ${ev.status}</span>
                                     </div>
                                     <div>
+                                        <button class="btn btn-sm" style="background:none; border:none; cursor:pointer; font-size:1rem; color:var(--primary-color);" title="Attendance" onclick="openAttendanceModal(${ev.id}, '${ev.title.replace(/'/g, "\\'")}')">📋</button>
                                         <button class="btn btn-sm" style="background:none; border:none; cursor:pointer; font-size:1rem;" title="Edit" onclick="editEvent(${ev.id})">✏️</button>
                                         <button class="btn btn-sm" style="background:none; border:none; cursor:pointer; font-size:1rem; color:red;" title="Delete" onclick="deleteEvent(${ev.id})">🗑️</button>
                                     </div>
@@ -524,6 +577,52 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 alert("Failed to delete event.");
             }
+        }
+    };
+
+    window.openAttendanceModal = async function (eventId, title) {
+        try {
+            document.getElementById('attendance-modal-title').textContent = title + " - Attendance";
+            const tbody = document.getElementById('attendance-table-body');
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">Loading students...</td></tr>';
+            
+            document.getElementById('attendance-modal').style.display = 'flex';
+            
+            const students = await api.getEventRegistrations(eventId);
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--text-secondary);">No students registered for this event yet.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = students.map(s => `
+                <tr>
+                    <td>${s.student_name}</td>
+                    <td>${s.student_email || 'N/A'}</td>
+                    <td style="text-align: center;">
+                        <input type="checkbox" style="transform: scale(1.5); cursor: pointer;" 
+                            ${s.is_present ? 'checked' : ''} 
+                            onchange="toggleAttendance(${eventId}, ${s.student_id}, this)">
+                    </td>
+                </tr>
+            `).join('');
+            
+        } catch (error) {
+            console.error(error);
+            alert("Failed to load attendance records.");
+            document.getElementById('attendance-modal').style.display = 'none';
+        }
+    };
+
+    window.toggleAttendance = async function (eventId, studentId, checkbox) {
+        checkbox.disabled = true;
+        try {
+            await api.markEventAttendance(eventId, studentId, checkbox.checked);
+        } catch (error) {
+            console.error("Failed to mark attendance", error);
+            alert("Failed to update attendance status.");
+            checkbox.checked = !checkbox.checked; // revert
+        } finally {
+            checkbox.disabled = false;
         }
     };
 
@@ -1069,6 +1168,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function loadApprovedEventsAdmin() {
+        const container = document.getElementById('approved-events-container');
+        if (!container) return;
+
+        container.innerHTML = '<p style="color: var(--text-secondary);">Loading approved events...</p>';
+        try {
+            const events = await api.getEvents();
+            const approvedEvents = events.filter(e => e.status === 'APPROVED');
+
+            if (approvedEvents.length > 0) {
+                container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>EVENT TITLE</th>
+                            <th>DATE & TIME</th>
+                            <th>ORGANIZER</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${approvedEvents.map(e => `
+                            <tr>
+                                <td style="font-weight: 500;">
+                                    ${e.title} <br>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">${e.event_type}</span>
+                                </td>
+                                <td>
+                                    <div style="font-size: 0.875rem;">${e.date}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">${e.time}</div>
+                                </td>
+                                <td>
+                                    ${e.creator || 'N/A'}
+                                </td>
+                                <td>
+                                     <span class="badge badge-success">${e.status}</span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                `;
+            } else {
+                container.innerHTML = '<p>No approved events found.</p>';
+            }
+        } catch (e) {
+            container.innerHTML = '<p style="color: var(--danger);">Failed to load approved events.</p>';
+        }
+    }
+
     async function loadVenuesAdmin() {
         const container = document.getElementById('venues-container');
         if (!container) return;
@@ -1354,4 +1503,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
+
+    // Export Report
+    window.exportReport = function() {
+        alert("Exporting report as CSV... This feature will download a comprehensive budget and events summary.");
+    };
+
 });

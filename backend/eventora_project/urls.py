@@ -16,11 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import render
+from django.views.generic import TemplateView
+
+def home(request):
+    return render(request, 'index.html')
 
 urlpatterns = [
+    path('', home), 
+    path('index.html', TemplateView.as_view(template_name='index.html')),
+    path('admin_dashboard.html', TemplateView.as_view(template_name='admin_dashboard.html')),
+    path('faculty_dashboard.html', TemplateView.as_view(template_name='faculty_dashboard.html')),
+    path('student_dashboard.html', TemplateView.as_view(template_name='student_dashboard.html')),
+    path('register.html', TemplateView.as_view(template_name='register.html')),
     path('admin/', admin.site.urls),
     path('api/users/', include('users.urls')),
     path('api/events/', include('events.urls')),
-    path('student_management/', include('student_management.urls')),
-    path('', include('student_management.urls')), # Root URL redirects to login/dashboard
 ]

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventora - Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=1774297113">
 </head>
 
 <body>
@@ -26,6 +26,9 @@
                     </a></li>
                 <li><a href="#" id="nav-approvals" data-target="section-approvals">
                         <span class="nav-icon">📅</span> Event Approvals
+                    </a></li>
+                <li><a href="#" id="nav-approved" data-target="section-approved">
+                        <span class="nav-icon">✅</span> Approved Events
                     </a></li>
                 <li><a href="#" id="nav-venues" data-target="section-venues">
                         <span class="nav-icon">🏢</span> Venues & Resources
@@ -79,7 +82,7 @@
                         <div>
                             <button id="add-venue-btn-1" class="btn btn-primary" style="margin-right: 0.5rem;">+ Add
                                 Venue</button>
-                            <button class="btn" style="background: white; border: 1px solid var(--border-color);">Export
+                            <button class="btn" style="background: white; border: 1px solid var(--border-color);" onclick="exportReport()">Export
                                 Report</button>
                         </div>
                     </div>
@@ -328,6 +331,21 @@
                 </div>
             </div>
 
+            <!-- Approved Events Section -->
+            <div id="section-approved" class="content-section" style="display: none;">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1>Approved Events</h1>
+                        <p>View all currently active and approved events.</p>
+                    </div>
+                </div>
+                <div class="widget-card">
+                    <div id="approved-events-container">
+                        <p style="color: var(--text-secondary);">Loading approved events...</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Venues Section -->
             <div id="section-venues" class="content-section" style="display: none;">
                 <div class="welcome-header">
@@ -361,7 +379,7 @@
                         <h1>Budget & Reports</h1>
                         <p>View financial summaries and generate reports.</p>
                     </div>
-                    <button class="btn" style="background: white; border: 1px solid var(--border-color);">Export
+                    <button class="btn" style="background: white; border: 1px solid var(--border-color);" onclick="exportReport()">Export
                         Report</button>
                 </div>
                 <div class="widget-card">
@@ -450,8 +468,8 @@
         </div>
     </div>
 
-    <script src="js/api.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script src="/static/js/api.js?v=1774297113"></script>
+    <script src="/static/js/dashboard.js?v=1774297113"></script>
 </body>
 
 </html>

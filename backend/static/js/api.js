@@ -95,6 +95,18 @@ class ApiClient {
         return this.request(`/events/events/${id}/reject/`, 'POST');
     }
 
+    async getEventRegistrations(id) {
+        return this.request(`/events/events/${id}/registered_students/`);
+    }
+
+    async markEventAttendance(eventId, studentId, isPresent) {
+        return this.request(`/events/events/${eventId}/mark_attendance/`, 'POST', { student_id: studentId, is_present: isPresent });
+    }
+
+    async getAttendance() {
+        return this.request('/events/attendance/');
+    }
+
     // Venues
     async getVenues() {
         return this.request('/events/venues/');
